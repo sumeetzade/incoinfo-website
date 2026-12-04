@@ -271,7 +271,6 @@
 
   /* ---------- Landscape: India (macro view) ---------- */
   .lx-kicker { font-size: 0.875rem; font-weight: 600; color: var(--color-brand-700); }
-  .lx-hero .lx-kicker { margin-bottom: 0.75rem; }
   .lx-hero h1 { max-width: 22ch; }
   .section-head .lx-kicker { margin-bottom: 0.625rem; }
 
