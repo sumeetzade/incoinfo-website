@@ -1,6 +1,6 @@
 // Hero "compiler": official filings flow into a company profile that assembles itself.
 // One orchestrated sequence on load, then a single "new filing arrives" beat that
-// demonstrates the 12-month update. Reduced motion: final state, no movement.
+// fills the latest year column (the 12-month update). Reduced motion: final state, no movement.
 import { gsap } from 'gsap'
 import { reduced } from './motion.js'
 
@@ -52,10 +52,6 @@ export default function initHero(root) {
   const chips = root.querySelectorAll('[data-form]')
   const card = root.querySelector('.profile')
   const parts = root.querySelectorAll('[data-part]')
-  const line = root.querySelector('.spark-line')
-  const area = root.querySelector('.spark-area')
-  const dots = root.querySelectorAll('.spark-dots circle')
-  const tickers = root.querySelectorAll('[data-ticker]')
   // gsap warns on empty targets; wires are hidden on small screens
   const paths = wires.length ? wires.map((w) => w.path) : document.createElement('i')
   const ends = wires.length ? wires.map((w) => w.dot) : document.createElement('i')
@@ -65,52 +61,38 @@ export default function initHero(root) {
   gsap.set(parts, { opacity: 0, y: 8 })
   gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 })
   gsap.set(ends, { opacity: 0, scale: 0, transformOrigin: 'center' })
-  gsap.set(line, { strokeDasharray: 1, strokeDashoffset: 1 })
-  gsap.set(area, { opacity: 0 })
-  gsap.set(dots, { scale: 0, transformOrigin: 'center', transformBox: 'fill-box' })
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.25 })
   tl.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.7 })
     .to(chips, { opacity: 1, x: 0, duration: 0.55, stagger: 0.08 }, 0.15)
     .to(paths, { strokeDashoffset: 0, duration: 0.7, stagger: 0.09, ease: 'power2.inOut' }, 0.55)
     .to(ends, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.09 }, 1.05)
-    .to(parts, { opacity: 1, y: 0, duration: 0.5, stagger: 0.09 }, 0.9)
-    .to(line, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1.25)
-    .to(area, { opacity: 1, duration: 0.8 }, 1.6)
-    .to(dots, { scale: 1, duration: 0.3, stagger: 0.1, ease: 'back.out(2)' }, 1.3)
+    .to(parts, { opacity: 1, y: 0, duration: 0.45, stagger: 0.06 }, 0.9)
 
-  tickers.forEach((el) => {
-    const target = parseFloat(el.dataset.ticker)
-    const decimals = parseInt(el.dataset.decimals || '0', 10)
-    const o = { v: 0 }
-    tl.to(o, { v: target, duration: 1.2, ease: 'power2.out', onUpdate: () => (el.textContent = o.v.toFixed(decimals)) }, 1.0)
-  })
-
-  // One "new filing" beat: a charge is satisfied and the report updates itself.
+  // One "new filing" beat: the latest year's statements arrive and fill their column.
   const incoming = root.querySelector('[data-incoming]')
-  const row = root.querySelector('[data-charge-row]')
-  const count = root.querySelector('[data-charge-count]')
-  const amt = root.querySelector('[data-charge-amt]')
+  const head = root.querySelector('[data-fill-head]')
+  const cells = [...root.querySelectorAll('[data-fill]')]
   const flag = root.querySelector('[data-update-flag]')
-  if (incoming && row && getComputedStyle(incoming).display !== 'none') {
-    const rowBox = () => {
+  if (incoming && head && cells.length && getComputedStyle(incoming).display !== 'none') {
+    cells.forEach((td) => (td.textContent = '–'))
+    const target = () => {
       const a = root.getBoundingClientRect()
-      const b = row.getBoundingClientRect()
+      const b = head.getBoundingClientRect()
       const i = incoming.getBoundingClientRect()
-      return { x: b.left - a.left - i.width * 0.35, y: b.top - a.top - (i.top - a.top) + (b.height - i.height) / 2 }
+      return { x: b.left - a.left - i.width * 0.35, y: b.top - i.top + (b.height - i.height) / 2 }
     }
     tl.add(() => {
-      const target = rowBox()
+      const t = target()
       gsap.timeline()
         .fromTo(incoming, { opacity: 0, x: -20, y: 0 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' })
-        .to(incoming, { x: target.x, y: target.y, scale: 0.82, duration: 0.9, ease: 'power2.inOut' }, '+=0.5')
+        .to(incoming, { x: t.x, y: t.y, scale: 0.82, duration: 0.9, ease: 'power2.inOut' }, '+=0.5')
         .to(incoming, { opacity: 0, duration: 0.25 }, '-=0.2')
         .add(() => {
-          count.textContent = '2'
-          amt.textContent = '58.1'
-          row.classList.add('is-updated')
+          ;[head, ...cells].forEach((el) => el.classList.add('is-updated'))
+          cells.forEach((td) => (td.textContent = td.dataset.fill))
           flag?.classList.add('is-updated')
         })
-    }, '+=1.8')
+    }, '+=1.2')
   }
 }

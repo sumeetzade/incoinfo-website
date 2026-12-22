@@ -1,4 +1,4 @@
-// Sample (fictional) company used in the hero and the sample-report showcase.
+// Sample (fictional) company used in the sample-report showcase charts.
 // TODO: replace with a real sample report once the portal can export one.
 export const sampleCompany = {
   name: 'Apex Logistics & Freight Limited',
