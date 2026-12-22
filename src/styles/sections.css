@@ -67,6 +67,20 @@
 
   .packs-note { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--color-ink-muted); }
 
+  /* Base plan: one horizontal card spanning the four plans */
+  .pack-base { display: grid; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .pack-base > * { min-width: 0; }
+  .pack-base .pack-for { min-height: 0; }
+  .pack-base-lede { font-size: 0.96875rem; color: var(--color-ink-muted); line-height: 1.6; max-width: 60ch; }
+  .pack-base .checklist { margin-top: 1rem; padding-top: 1rem; }
+  .pack-base .pack-cta { margin-top: 0; }
+  @media (min-width: 640px) { .pack-base .checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; } }
+  @media (min-width: 960px) {
+    .pack-base { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2.25fr); gap: 2.5rem; align-items: center; padding: 1.75rem 2rem; }
+    .pack-base-main { padding-right: 2.5rem; border-right: 1px solid var(--color-line); align-self: stretch; }
+    .pack-base .checklist { padding-top: 0; border-top: 0; }
+  }
+
   /* ================= API ================= */
   .api { display: grid; gap: 3rem; align-items: center; }
   .api > * { min-width: 0; }
