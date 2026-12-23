@@ -152,14 +152,15 @@
   .footer-h { font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 650; margin-bottom: 0.875rem; letter-spacing: 0; }
   .footer-cols ul { display: grid; gap: 0.25rem; }
   .footer-cols a { display: inline-block; padding: 0.25rem 0; color: var(--color-ink-muted); transition: color 0.2s; }
-  .footer-cols a:hover { color: var(--color-brand-700); }
+  .footer-cols a[href]:hover { color: var(--color-brand-700); }
+  .footer-cols a:not([href]) { cursor: default; } /* placeholder items with no page yet */
   .footer-bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
     margin-top: 2.5rem; padding-block: 1.25rem 1.5rem; border-top: 1px solid var(--color-line);
     font-size: 0.8125rem; color: var(--color-ink-muted);
   }
   @media (min-width: 768px) {
-    .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (min-width: 1080px) {
     .footer-top { grid-template-columns: 1fr 2.2fr; gap: 4rem; }
