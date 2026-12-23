@@ -6,6 +6,23 @@
 // Figures are from the incoinfo portal (INR crore); CINs supplied by incoinfo.
 export const heroCompanies = [
   {
+    // Source: incoinfo portal, standalone P&L (same mapping as Zoho below). Losses use a minus sign;
+    // no tax was charged in 2025 and 2024.
+    name: 'Amazon Seller Services Private Limited',
+    initials: 'AS',
+    cin: 'U73100KA2010PTC053234',
+    years: ['Mar 2026', 'Mar 2025', 'Mar 2024'],
+    rows: [
+      ['34,966.8', '30,138.6', '25,406.0'],
+      ['607.3', '352.7', '186.8'],
+      ['35,574.1', '30,491.3', '25,592.8'],
+      ['35,802.6', '30,865.6', '29,062.3'],
+      ['−228.5', '−374.3', '−3,469.5'],
+      ['161.4', '–', '–'],
+      ['−389.9', '−374.3', '−3,469.5'],
+    ],
+  },
+  {
     // Source: incoinfo portal, standalone P&L. Total expenses = the portal's Expenses line,
     // which already includes interest and depreciation (total income - expenses = PBT).
     name: 'Zoho Corporation Private Limited',
@@ -20,23 +37,6 @@ export const heroCompanies = [
       ['3,550.2', '3,446.8', '3,354.7'],
       ['827.8', '647.8', '821.5'],
       ['2,722.4', '2,799.0', '2,533.2'],
-    ],
-  },
-  {
-    // Source: incoinfo portal, standalone P&L (same mapping as Zoho). Losses use a minus sign;
-    // no tax was charged in 2025 and 2024.
-    name: 'Amazon Seller Services Private Limited',
-    initials: 'AS',
-    cin: 'U73100KA2010PTC053234',
-    years: ['Mar 2026', 'Mar 2025', 'Mar 2024'],
-    rows: [
-      ['34,966.8', '30,138.6', '25,406.0'],
-      ['607.3', '352.7', '186.8'],
-      ['35,574.1', '30,491.3', '25,592.8'],
-      ['35,802.6', '30,865.6', '29,062.3'],
-      ['−228.5', '−374.3', '−3,469.5'],
-      ['161.4', '–', '–'],
-      ['−389.9', '−374.3', '−3,469.5'],
     ],
   },
   {

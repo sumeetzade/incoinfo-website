@@ -35,9 +35,10 @@ function drawWires(root) {
   })
 }
 
-const HOLD = 4.5 // seconds each company stays on screen
+const HOLD = 3.5 // seconds a company stays on screen after its latest year has filled
 
-// Writes one company into the card: name, CIN, initials, year headers and table figures.
+// Writes one company into the card: name, CIN, initials, year headers and table figures,
+// plus the label of the filing that arrives for it (e.g. Mar 2026 -> FY26).
 function showCompany(root, co) {
   root.querySelector('[data-co-avatar]').textContent = co.initials
   root.querySelector('[data-co-name]').textContent = co.name
@@ -49,38 +50,68 @@ function showCompany(root, co) {
       if (c === 0) td.dataset.fill = co.rows[r][c]
     })
   })
+  const label = root.querySelector('[data-incoming-label]')
+  if (label) label.textContent = `FY${co.years[0].slice(-2)} financial statements`
 }
 
-// The whole card fades away, the next company is written in while it is hidden,
-// and the card comes back, so each change reads as a new report.
+// The "new filing" beat: the latest year's statements arrive and fill their column.
+// Returns null where the filing chip is hidden (small screens): those show figures as they are.
+function makeBeat(root) {
+  const incoming = root.querySelector('[data-incoming]')
+  const head = root.querySelector('[data-fill-head]')
+  const flag = root.querySelector('[data-update-flag]')
+  if (!incoming || !head || getComputedStyle(incoming).display === 'none') return null
+  const cells = () => [...root.querySelectorAll('[data-fill]')]
+  return {
+    blank() {
+      root.querySelectorAll('.is-updated').forEach((el) => el.classList.remove('is-updated'))
+      cells().forEach((td) => (td.textContent = '–'))
+    },
+    play(done) {
+      gsap.set(incoming, { x: 0, y: 0, scale: 1, opacity: 0 })
+      const a = root.getBoundingClientRect()
+      const b = head.getBoundingClientRect()
+      const i = incoming.getBoundingClientRect()
+      const t = { x: b.left - a.left - i.width * 0.35, y: b.top - i.top + (b.height - i.height) / 2 }
+      gsap.timeline({ onComplete: done })
+        .fromTo(incoming, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' })
+        .to(incoming, { x: t.x, y: t.y, scale: 0.82, duration: 0.9, ease: 'power2.inOut' }, '+=0.5')
+        .to(incoming, { opacity: 0, duration: 0.25 }, '-=0.2')
+        .add(() => {
+          ;[head, ...cells()].forEach((el) => el.classList.add('is-updated'))
+          cells().forEach((td) => (td.textContent = td.dataset.fill))
+          flag?.classList.add('is-updated')
+        })
+    },
+  }
+}
+
+// After each company's filing lands, the whole card fades away, the next company is written
+// in while it is hidden, and the card comes back for that company's own filing.
 // Pauses while the hero is off screen or the tab is hidden.
-function startRotation(root) {
+function startRotation(root, beat) {
   if (heroCompanies.length < 2) return
   let i = 0
   let visible = true
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root)
   const card = root.querySelector('.profile')
+  const hold = () => gsap.delayedCall(HOLD, next)
   const next = () => {
     if (!visible || document.hidden) { gsap.delayedCall(1, next); return }
     i = (i + 1) % heroCompanies.length
-    gsap.timeline({ onComplete: () => gsap.delayedCall(HOLD, next) })
+    gsap.timeline({ onComplete: () => (beat ? gsap.delayedCall(0.4, () => beat.play(hold)) : hold()) })
       .to(card, { opacity: 0, y: -10, scale: 0.97, duration: 0.45, ease: 'power2.in' })
       .add(() => {
-        root.querySelectorAll('.is-updated').forEach((el) => el.classList.remove('is-updated'))
         showCompany(root, heroCompanies[i])
+        beat?.blank()
       })
       .fromTo(card, { y: 14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out' }, '+=0.3')
   }
-  gsap.delayedCall(HOLD, next)
+  hold()
 }
 
 export default function initHero(root) {
-  if (heroCompanies.length) {
-    showCompany(root, heroCompanies[0])
-    // the arriving filing is the first company's latest year, e.g. Mar 2025 -> FY25
-    const label = root.querySelector('[data-incoming-label]')
-    if (label) label.textContent = `FY${heroCompanies[0].years[0].slice(-2)} financial statements`
-  }
+  if (heroCompanies.length) showCompany(root, heroCompanies[0])
   let wires = drawWires(root)
   let resizeRaf
   let firstObservation = true
@@ -115,33 +146,11 @@ export default function initHero(root) {
     .to(ends, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.09 }, 1.05)
     .to(parts, { opacity: 1, y: 0, duration: 0.45, stagger: 0.06 }, 0.9)
 
-  // One "new filing" beat: the latest year's statements arrive and fill their column.
-  const incoming = root.querySelector('[data-incoming]')
-  const head = root.querySelector('[data-fill-head]')
-  const cells = [...root.querySelectorAll('[data-fill]')]
-  const flag = root.querySelector('[data-update-flag]')
-  if (incoming && head && cells.length && getComputedStyle(incoming).display !== 'none') {
-    cells.forEach((td) => (td.textContent = '–'))
-    const target = () => {
-      const a = root.getBoundingClientRect()
-      const b = head.getBoundingClientRect()
-      const i = incoming.getBoundingClientRect()
-      return { x: b.left - a.left - i.width * 0.35, y: b.top - i.top + (b.height - i.height) / 2 }
-    }
-    tl.add(() => {
-      const t = target()
-      gsap.timeline()
-        .fromTo(incoming, { opacity: 0, x: -20, y: 0 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' })
-        .to(incoming, { x: t.x, y: t.y, scale: 0.82, duration: 0.9, ease: 'power2.inOut' }, '+=0.5')
-        .to(incoming, { opacity: 0, duration: 0.25 }, '-=0.2')
-        .add(() => {
-          ;[head, ...cells].forEach((el) => el.classList.add('is-updated'))
-          cells.forEach((td) => (td.textContent = td.dataset.fill))
-          flag?.classList.add('is-updated')
-          startRotation(root)
-        })
-    }, '+=1.2')
+  const beat = makeBeat(root)
+  if (beat) {
+    beat.blank()
+    tl.add(() => beat.play(() => startRotation(root, beat)), '+=1.2')
   } else {
-    tl.eventCallback('onComplete', () => startRotation(root))
+    tl.eventCallback('onComplete', () => startRotation(root, null))
   }
 }
