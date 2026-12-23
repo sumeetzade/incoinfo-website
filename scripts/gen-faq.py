@@ -10,6 +10,7 @@ OUT_ALL = 'partials/faq-all.html'
 
 L_STD = '<a class="link" href="/data-standards/">Read about our data sources and standards</a>.'
 L_SAMPLES = '<a class="link" href="/database/#samples">Content</a>'
+# Legal links are off until the /legal/* content is ready: re-add 'See the {L_…}' sentences then.
 L_REFUND = '<a class="link" href="/legal/refunds/">refund policy</a>'
 L_PRIVACY = '<a class="link" href="/legal/privacy/">privacy policy</a>'
 L_TERMS = '<a class="link" href="/legal/terms/">terms of service</a>'
@@ -50,7 +51,7 @@ G = [
   ('Are prices inclusive of GST?', 'No. Prices exclude taxes, and GST is added at checkout.', False),
   ('Will I get a GST invoice?', 'Yes. A tax invoice with your company’s GSTIN is available to download from your account.', True),
   ('Can we pay by bank transfer or purchase order?', f'Yes, for Corporate and Enterprise plans. Please {L_SALES} to arrange it.', True),
-  ('Can I get a refund on unused credits?', f'Unused credits can be refunded within 7 days of purchase if none have been used. See the {L_REFUND} for details.', True),
+  ('Can I get a refund on unused credits?', f'Unused credits can be refunded within 7 days of purchase if none have been used.', True),
   ('Is payment secure?', 'Payments are handled by a PCI-DSS compliant payment partner. We do not see or store your card details.', True),
  ]),
  ('accounts', 'Accounts and Users', [
@@ -63,8 +64,8 @@ G = [
  ('support', 'Support and Legal', [
   ('How do I contact support?', f'Email {L_SUPPORT}. We reply Monday to Friday, 9:00 AM to 6:00 PM IST.', False),
   ('Is my search activity private?', 'Yes. We do not share which companies you search for or unlock, and companies are not told that you looked them up.', False),
-  ('How do you handle personal data about directors?', f'We show only the information that appears in public statutory filings. See our {L_PRIVACY}.', False),
-  ('Can I share a report outside my organisation?', f'You are buying 12 months of access to the data for use within your organisation, not the data itself. Please do not resell or republish reports. See the {L_TERMS}.', True),
+  ('How do you handle personal data about directors?', f'We show only the information that appears in public statutory filings.', False),
+  ('Can I share a report outside my organisation?', f'You are buying 12 months of access to the data for use within your organisation, not the data itself. Please do not resell or republish reports.', True),
   ('Is a report investment or legal advice?', 'No. Reports present information from public and official filings for reference and due diligence. Verify material facts independently and take professional advice before making decisions.', False),
  ]),
 ]
