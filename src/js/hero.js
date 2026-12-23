@@ -3,6 +3,7 @@
 // fills the latest year column (the 12-month update). Reduced motion: final state, no movement.
 import { gsap } from 'gsap'
 import { reduced } from './motion.js'
+import { heroCompanies } from '../data/hero-companies.js'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
@@ -34,7 +35,53 @@ function drawWires(root) {
   })
 }
 
+const HOLD = 4.5 // seconds each company stays on screen
+
+// Writes one company into the card: name, CIN, initials, year headers and table figures.
+function showCompany(root, co) {
+  root.querySelector('[data-co-avatar]').textContent = co.initials
+  root.querySelector('[data-co-name]').textContent = co.name
+  root.querySelector('[data-co-cin]').textContent = co.cin
+  root.querySelectorAll('[data-year]').forEach((th, i) => (th.textContent = co.years[i]))
+  root.querySelectorAll('[data-co-rows] tr').forEach((tr, r) => {
+    tr.querySelectorAll('td').forEach((td, c) => {
+      td.textContent = co.rows[r][c]
+      if (c === 0) td.dataset.fill = co.rows[r][c]
+    })
+  })
+}
+
+// Dissolves the card's company-specific text out, swaps in the next company, dissolves back in.
+// Pauses while the hero is off screen or the tab is hidden.
+function startRotation(root) {
+  if (heroCompanies.length < 2) return
+  let i = 0
+  let visible = true
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root)
+  const swaps = root.querySelectorAll('[data-swap], [data-year], [data-co-rows] td')
+  const next = () => {
+    if (!visible || document.hidden) { gsap.delayedCall(1, next); return }
+    i = (i + 1) % heroCompanies.length
+    gsap.to(swaps, {
+      opacity: 0, duration: 0.4, ease: 'power1.out',
+      onComplete: () => {
+        root.querySelectorAll('.is-updated').forEach((el) => el.classList.remove('is-updated'))
+        showCompany(root, heroCompanies[i])
+        gsap.to(swaps, { opacity: 1, duration: 0.5, ease: 'power1.in' })
+        gsap.delayedCall(HOLD, next)
+      },
+    })
+  }
+  gsap.delayedCall(HOLD, next)
+}
+
 export default function initHero(root) {
+  if (heroCompanies.length) {
+    showCompany(root, heroCompanies[0])
+    // the arriving filing is the first company's latest year, e.g. Mar 2025 -> FY25
+    const label = root.querySelector('[data-incoming-label]')
+    if (label) label.textContent = `FY${heroCompanies[0].years[0].slice(-2)} financial statements`
+  }
   let wires = drawWires(root)
   let resizeRaf
   let firstObservation = true
@@ -92,7 +139,10 @@ export default function initHero(root) {
           ;[head, ...cells].forEach((el) => el.classList.add('is-updated'))
           cells.forEach((td) => (td.textContent = td.dataset.fill))
           flag?.classList.add('is-updated')
+          startRotation(root)
         })
     }, '+=1.2')
+  } else {
+    tl.eventCallback('onComplete', () => startRotation(root))
   }
 }

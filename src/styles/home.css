@@ -43,7 +43,8 @@
   }
   .compiler-incoming { position: absolute; left: 0; bottom: 8px; opacity: 0; z-index: 3; border-color: var(--color-accent); background: var(--color-accent-soft); }
 
-  .profile-head { display: flex; align-items: center; gap: 0.75rem; }
+  /* fixed height so two-line company names don't move the table while companies rotate */
+  .profile-head { display: flex; align-items: center; gap: 0.75rem; min-height: 4.25rem; }
   .profile-avatar {
     flex: none; width: 38px; height: 38px; border-radius: 11px;
     display: grid; place-items: center;
@@ -52,7 +53,8 @@
   }
   .profile-name { font-weight: 650; font-size: 0.96875rem; line-height: 1.3; color: var(--color-ink); }
   .profile-cin { font-size: 0.71875rem; color: var(--color-ink-muted); letter-spacing: 0.01em; white-space: nowrap; }
-  .profile-head .badge { margin-left: auto; }
+  .profile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; margin-top: 0.25rem; }
+  .profile-meta .badge { font-size: 0.6875rem; padding: 0.0625rem 0.5rem; }
 
   /* financial screen: tabs, sub-tabs and a compact Profit & Loss table */
   .fin-tabs, .fin-subtabs { display: flex; gap: 1rem; overflow: hidden; white-space: nowrap; font-size: 0.75rem; font-weight: 600; color: var(--color-ink-muted); }
