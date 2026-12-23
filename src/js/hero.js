@@ -51,26 +51,25 @@ function showCompany(root, co) {
   })
 }
 
-// Dissolves the card's company-specific text out, swaps in the next company, dissolves back in.
+// The whole card fades away, the next company is written in while it is hidden,
+// and the card comes back, so each change reads as a new report.
 // Pauses while the hero is off screen or the tab is hidden.
 function startRotation(root) {
   if (heroCompanies.length < 2) return
   let i = 0
   let visible = true
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root)
-  const swaps = root.querySelectorAll('[data-swap], [data-year], [data-co-rows] td')
+  const card = root.querySelector('.profile')
   const next = () => {
     if (!visible || document.hidden) { gsap.delayedCall(1, next); return }
     i = (i + 1) % heroCompanies.length
-    gsap.to(swaps, {
-      opacity: 0, duration: 0.4, ease: 'power1.out',
-      onComplete: () => {
+    gsap.timeline({ onComplete: () => gsap.delayedCall(HOLD, next) })
+      .to(card, { opacity: 0, y: -10, scale: 0.97, duration: 0.45, ease: 'power2.in' })
+      .add(() => {
         root.querySelectorAll('.is-updated').forEach((el) => el.classList.remove('is-updated'))
         showCompany(root, heroCompanies[i])
-        gsap.to(swaps, { opacity: 1, duration: 0.5, ease: 'power1.in' })
-        gsap.delayedCall(HOLD, next)
-      },
-    })
+      })
+      .fromTo(card, { y: 14, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out' }, '+=0.3')
   }
   gsap.delayedCall(HOLD, next)
 }
