@@ -32,8 +32,8 @@
   })();
 </script>
 
-    <script type="module" crossorigin src="../assets/main-Cc_PmBqZ.js"></script>
-    <link rel="stylesheet" crossorigin href="../assets/main-Bo6PQMNf.css">
+    <script type="module" crossorigin src="../assets/main-BOmG4_WA.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/main-BgakJ9XZ.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -389,6 +389,52 @@
     </div>
   </div>
 </section>
+
+    <!-- Sample-report access form: details, then email code (OTP), then the report link.
+     Handled by src/js/sample-gate.js; the server side is public/api/sample-access.php.
+     It gates every link whose href contains "sample-report/". -->
+<dialog class="gate" data-sample-gate aria-labelledby="gate-title">
+  <button type="button" class="gate-close" data-gate-close aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+
+  <form class="gate-step" data-gate-step="details" action="../api/sample-access.php" method="post" novalidate>
+    <h2 id="gate-title">View Sample Report</h2>
+    <p class="gate-lede">Tell us who you are and we'll email you a code to open the sample.</p>
+    <div class="gate-fields">
+      <label class="gate-field"><span>Name</span>
+        <input class="input" name="name" autocomplete="name" required maxlength="100"><small class="gate-err" data-err="name"></small></label>
+      <label class="gate-field"><span>Company</span>
+        <input class="input" name="company" autocomplete="organization" required maxlength="150"><small class="gate-err" data-err="company"></small></label>
+      <label class="gate-field"><span>Work email</span>
+        <input class="input" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="gate-err" data-err="email"></small></label>
+      <label class="gate-field"><span>Mobile</span>
+        <input class="input" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25"><small class="gate-err" data-err="mobile"></small></label>
+      <!-- honeypot: hidden from people, filled by bots -->
+      <label class="gate-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p class="gate-msg" data-gate-msg role="alert"></p>
+    <button class="btn btn-primary gate-submit" type="submit">Send Code</button>
+    <p class="gate-note">We use these details to send your code and to follow up about incoinfo.</p>
+  </form>
+
+  <form class="gate-step" data-gate-step="code" hidden novalidate>
+    <h2>Check Your Email</h2>
+    <p class="gate-lede">We sent a 6-digit code to <strong data-gate-email></strong>. It expires in 10 minutes.</p>
+    <label class="gate-field"><span>Verification code</span>
+      <input class="input gate-code num" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required></label>
+    <p class="gate-msg" data-gate-msg role="alert"></p>
+    <button class="btn btn-primary gate-submit" type="submit">Verify and Continue</button>
+    <p class="gate-links">
+      <button type="button" class="link" data-gate-resend disabled>Resend code</button>
+      <button type="button" class="link" data-gate-back>Use a different email</button>
+    </p>
+  </form>
+
+  <div class="gate-step" data-gate-step="done" hidden>
+    <h2>You're Verified</h2>
+    <p class="gate-lede">Thanks. The sample report opens in a new tab.</p>
+    <a class="btn btn-primary gate-submit" data-gate-open href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg> Open Sample Report</a>
+  </div>
+</dialog>
 
     <footer class="site-footer">
   <div class="container-x">

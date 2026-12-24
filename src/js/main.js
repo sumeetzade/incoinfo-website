@@ -198,6 +198,9 @@ function initModules() {
   const faqPage = document.querySelector('[data-faq-page]')
   if (faqPage) import('./faq-page.js').then((m) => m.default(faqPage))
 
+  const gate = document.querySelector('[data-sample-gate]')
+  if (gate) import('./sample-gate.js').then((m) => m.default(gate))
+
   const landscape = document.querySelector('[data-landscape]')
   if (landscape) import('./landscape-page.js').then((m) => m.default(landscape))
 }

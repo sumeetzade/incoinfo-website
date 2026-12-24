@@ -27,3 +27,6 @@ dist-ssr
 .env.local
 reports/
 .claude/settings.local.json
+
+# server-only secrets for the sample-report form
+**/api/config.php

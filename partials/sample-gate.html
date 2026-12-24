@@ -1,0 +1,45 @@
+<!-- Sample-report access form: details, then email code (OTP), then the report link.
+     Handled by src/js/sample-gate.js; the server side is public/api/sample-access.php.
+     It gates every link whose href contains "sample-report/". -->
+<dialog class="gate" data-sample-gate aria-labelledby="gate-title">
+  <button type="button" class="gate-close" data-gate-close aria-label="Close">{{icon:x}}</button>
+
+  <form class="gate-step" data-gate-step="details" action="/api/sample-access.php" method="post" novalidate>
+    <h2 id="gate-title">View Sample Report</h2>
+    <p class="gate-lede">Tell us who you are and we'll email you a code to open the sample.</p>
+    <div class="gate-fields">
+      <label class="gate-field"><span>Name</span>
+        <input class="input" name="name" autocomplete="name" required maxlength="100"><small class="gate-err" data-err="name"></small></label>
+      <label class="gate-field"><span>Company</span>
+        <input class="input" name="company" autocomplete="organization" required maxlength="150"><small class="gate-err" data-err="company"></small></label>
+      <label class="gate-field"><span>Work email</span>
+        <input class="input" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"><small class="gate-err" data-err="email"></small></label>
+      <label class="gate-field"><span>Mobile</span>
+        <input class="input" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25"><small class="gate-err" data-err="mobile"></small></label>
+      <!-- honeypot: hidden from people, filled by bots -->
+      <label class="gate-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p class="gate-msg" data-gate-msg role="alert"></p>
+    <button class="btn btn-primary gate-submit" type="submit">Send Code</button>
+    <p class="gate-note">We use these details to send your code and to follow up about incoinfo.</p>
+  </form>
+
+  <form class="gate-step" data-gate-step="code" hidden novalidate>
+    <h2>Check Your Email</h2>
+    <p class="gate-lede">We sent a 6-digit code to <strong data-gate-email></strong>. It expires in 10 minutes.</p>
+    <label class="gate-field"><span>Verification code</span>
+      <input class="input gate-code num" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required></label>
+    <p class="gate-msg" data-gate-msg role="alert"></p>
+    <button class="btn btn-primary gate-submit" type="submit">Verify and Continue</button>
+    <p class="gate-links">
+      <button type="button" class="link" data-gate-resend disabled>Resend code</button>
+      <button type="button" class="link" data-gate-back>Use a different email</button>
+    </p>
+  </form>
+
+  <div class="gate-step" data-gate-step="done" hidden>
+    <h2>You're Verified</h2>
+    <p class="gate-lede">Thanks. The sample report opens in a new tab.</p>
+    <a class="btn btn-primary gate-submit" data-gate-open href="#" target="_blank" rel="noopener">{{icon:file-text}} Open Sample Report</a>
+  </div>
+</dialog>

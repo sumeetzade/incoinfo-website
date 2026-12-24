@@ -90,6 +90,13 @@ A static marketing site for incoinfo (company reports on registered companies). 
 - `npm run build`, then `npm run lighthouse` (runs against `vite preview` using Playwright's Chromium, writes HTML and JSON reports to `reports/lighthouse/`, target 90+ in all categories). Add `--desktop` for the desktop profile.
 - Solution pages: edit `src/data/solutions.mjs`, then run `node scripts/gen-solutions.mjs`. This also rewrites `public/sitemap.xml` and `robots.txt`, so add new pages to its `pages` list.
 
+## Sample-report form (PHP, email code)
+- Clicking any link whose href contains `sample-report/` opens `partials/sample-gate.html` (included on `/database/`), run by `src/js/sample-gate.js`. It asks for name, company, work email and mobile, then emails a 6-digit code.
+- Server side: `public/api/sample-access.php` (copied to `dist/api/`). Needs PHP 8.1+ with the openssl extension. It stores the code in the PHP session (10-minute expiry, 5 tries, 60s between codes, 5 codes per session, 10 per IP per hour), sends mail through `public/api/lib/smtp.php` (a small built-in SMTP client: STARTTLS on 587 or SSL on 465), and on success emails the lead to `sales_to` with Reply-To set to the visitor. Nothing is stored on the server; if the sales email fails, the lead goes to the PHP error log.
+- Setup on the server: copy `api/config.sample.php` to `api/config.php` and fill in the SMTP mailbox and `sales_to`. `config.php` is git-ignored: never commit it. `api/.htaccess` blocks direct access to the config and `lib/` on Apache; on Nginx add an equivalent `deny` rule.
+- It is a soft gate: a verified browser is remembered for 30 days (localStorage), and report URLs stay public.
+- GitHub Pages can't run PHP, so on the test site the form shows an error after "Send Code". Test it locally with `php -S 127.0.0.1:8099 -t dist` and a test `dist/api/config.php`.
+
 ## Sharing a test build (GitHub Pages)
 - `npm run share` builds the site into `docs/` with relative links (via `scripts/make-relative.mjs`), so it works from a sub-path such as `https://<user>.github.io/<repo>/`.
 - Commit `docs/` and push. In the GitHub repo, go to Settings → Pages → Deploy from a branch → `main` / `/docs`.
