@@ -31,6 +31,7 @@ export default defineConfig(({ mode }) => {
       htmlPartials({
         portal: env.VITE_PORTAL_URL || 'https://demodpd.incoinfo.com',
         // Two domains, one site: incoinfo.in shows ₹ prices, incoinfo.com shows $ prices.
+        single: env.VITE_SINGLE_URL || 'https://all-ind.incoinfo.com/',
         region,
         site: region === 'com' ? siteCom : siteIn,
         siteIn,

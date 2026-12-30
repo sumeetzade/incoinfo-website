@@ -453,3 +453,22 @@
   .gate-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 1rem; font-size: 0.875rem; }
   .gate-links button:disabled { color: var(--color-ink-muted); cursor: default; text-decoration: none; }
 }
+
+/* ---------- Single company purchase (/pricing/single-company/) ---------- */
+@layer components {
+  .single-grid { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 960px) { .single-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4rem; } }
+  .single-price h2 { font-size: 1.25rem; }
+  .single-price .pack-for { min-height: 0; }
+  .single-price .pack-price .num { font-size: 3rem; }
+  .single-body h2 { font-size: 1.375rem; }
+  .single-list { margin-top: 1rem; }
+  .single-h { margin-top: 2.5rem; }
+  .single-steps { display: grid; gap: 1rem; margin-top: 1rem; }
+  .single-steps li { display: flex; gap: 0.875rem; align-items: flex-start; line-height: 1.6; max-width: 62ch; }
+  .single-steps strong { color: var(--color-ink); }
+  .single-step {
+    flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-top: 0.05rem;
+    border-radius: 999px; border: 1px solid var(--color-line-strong); font-size: 0.875rem; font-weight: 650; color: var(--color-brand-700);
+  }
+}

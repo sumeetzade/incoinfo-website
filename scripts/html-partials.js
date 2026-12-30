@@ -3,6 +3,7 @@
 //   <!-- @include page-hero title="X" --> -> partial with {{title}} replaced
 //   {{icon:search}} / {{icon:search|w-5 h-5}} -> inline Lucide SVG (no runtime JS)
 //   %PORTAL_URL% / %SITE_URL%             -> values from .env (VITE_PORTAL_URL / the region's site URL)
+//   %SINGLE_URL% / %REGION%               -> one-time purchase portal (VITE_SINGLE_URL) and in|com
 //   %SITE_URL_IN% / %SITE_URL_COM%        -> both domains (for hreflang)
 //   %R{₹5,000|$199}%                      -> first value on incoinfo.in (VITE_REGION=in), second on incoinfo.com
 import fs from 'node:fs'
@@ -51,6 +52,8 @@ function render(html, env, depth = 0) {
   html = html.replace(/%R\{([^|}]*)\|([^}]*)\}%/g, (_m, inr, usd) => (env.region === 'com' ? usd : inr))
   html = html
     .replaceAll('%PORTAL_URL%', env.portal)
+    .replaceAll('%SINGLE_URL%', env.single)
+    .replaceAll('%REGION%', env.region)
     .replaceAll('%SITE_URL_IN%', env.siteIn)
     .replaceAll('%SITE_URL_COM%', env.siteCom)
     .replaceAll('%SITE_URL%', env.site)

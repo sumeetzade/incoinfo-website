@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head title="Buy a single company | incoinfo" description="Need one or two companies, not a plan? Buy a single company report with 12 months of access and no subscription." path="/pricing/single-company/" -->
+  </head>
+  <body>
+    <!-- @include nav -->
+    <main id="main">
+      <section class="page-hero page-hero-simple" aria-labelledby="page-title">
+        <div class="container-x">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol><li><a href="/pricing/">Pricing</a></li><li aria-current="page">Single company</li></ol>
+          </nav>
+          <h1 id="page-title">Buy a single company</h1>
+          <p class="lede">For when you need one or two companies, not a plan. Pay once for each company, with no subscription.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="single-title">
+        <div class="container-x single-grid">
+          <!-- One-time purchase. Price is a rupee|dollar pair. TODO: confirm the $ price for incoinfo.com -->
+          <article class="pack single-price" data-reveal>
+            <h2 id="single-title">Single company</h2>
+            <p class="pack-for">One-time purchase, no subscription</p>
+            <p class="pack-price"><span class="num">%R{₹699|$29}%</span><span class="pack-period">per company</span></p>
+            <!-- Portal link for one-time buyers: VITE_SINGLE_URL in .env, plus the parameters the portal reads -->
+            <a class="btn btn-primary btn-lg pack-cta" href="%SINGLE_URL%?purchase=single&amp;region=%REGION%&amp;src=website" target="_blank" rel="noopener" data-magnetic>Get It</a>
+            <p class="packs-note">Prices exclude taxes.</p>
+          </article>
+
+          <div class="single-body" data-reveal>
+            <h2>What you get</h2>
+            <ul class="checklist single-list">
+              <li>{{icon:check}}<span>The full company report, the same one a plan unlocks</span></li>
+              <li>{{icon:check}}<span>12 months of access, including any scheduled refreshes in that period</span></li>
+              <li>{{icon:check}}<span>Standard compilation<sup class="pack-mark">*</sup></span></li>
+              <li>{{icon:check}}<span>No plan or subscription to buy first</span></li>
+            </ul>
+
+            <h2 class="single-h">How it works</h2>
+            <ol class="single-steps">
+              <li><span class="single-step num">1</span><span><strong>Open the portal.</strong> Select Get It to go to the incoinfo portal.</span></li>
+              <li><span class="single-step num">2</span><span><strong>Find the company and pay.</strong> Search for the company you need and pay for it on its own.</span></li>
+              <li><span class="single-step num">3</span><span><strong>Open the report.</strong> We compile its official filings, and the report stays in your account for 12 months.</span></li>
+            </ol>
+            <p class="packs-note packs-footnote">* Conditions apply.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" aria-labelledby="more-title">
+        <div class="container-x">
+          <div class="callout" data-reveal>
+            {{icon:layers}}
+            <p>
+              <strong id="more-title">Need more than a few companies?</strong>
+              Starter gives 25 company credits for %R{₹13,500|$549}% a year, %R{₹540|$21.96}% per company.
+              <a class="link" href="/pricing/#packs">See all plans</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include final-cta -->
+    <!-- @include footer -->
+  </body>
+</html>
