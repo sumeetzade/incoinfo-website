@@ -22,12 +22,19 @@ function findPages(dir = '.', out = {}) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
+  const region = env.VITE_REGION === 'com' ? 'com' : 'in'
+  const siteIn = env.VITE_SITE_URL_IN || 'https://www.incoinfo.in'
+  const siteCom = env.VITE_SITE_URL_COM || 'https://www.incoinfo.com'
   return {
     appType: 'mpa',
     plugins: [
       htmlPartials({
         portal: env.VITE_PORTAL_URL || 'https://demodpd.incoinfo.com',
-        site: env.VITE_SITE_URL || 'https://www.incoinfo.com',
+        // Two domains, one site: incoinfo.in shows ₹ prices, incoinfo.com shows $ prices.
+        region,
+        site: region === 'com' ? siteCom : siteIn,
+        siteIn,
+        siteCom,
       }),
       tailwindcss(),
     ],

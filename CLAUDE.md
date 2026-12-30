@@ -90,6 +90,12 @@ A static marketing site for incoinfo (company reports on registered companies). 
 - `npm run build`, then `npm run lighthouse` (runs against `vite preview` using Playwright's Chromium, writes HTML and JSON reports to `reports/lighthouse/`, target 90+ in all categories). Add `--desktop` for the desktop profile.
 - Solution pages: edit `src/data/solutions.mjs`, then run `node scripts/gen-solutions.mjs`. This also rewrites `public/sitemap.xml` and `robots.txt`, so add new pages to its `pages` list.
 
+## Two domains: incoinfo.in (₹) and incoinfo.com ($)
+- The same site is built once per domain. Only prices differ. `VITE_REGION` picks them: `in` (default, `.env`) shows ₹, `com` (`.env.com`) shows $. `VITE_SITE_URL_IN` / `VITE_SITE_URL_COM` set each domain's canonical, OG, sitemap and robots URLs, and every page carries hreflang links to both (`en-IN` → .in, `en` and `x-default` → .com).
+- Write a price as a rupee|dollar pair: `%R{₹50,000|$1,990}%` (handled in `scripts/html-partials.js`). It works in pages, partials and the FAQ script. Leave the second value empty to show something on .in only. Financial data in ₹ (crore figures, capital bands) is data, not pricing: never convert it.
+- `npm run build` → `dist/` (incoinfo.in), `npm run build:com` → `dist-com/` (incoinfo.com), `npm run build:all` for both. Upload each folder to its own domain.
+- `npm run share` puts the .in build in `docs/` and the .com build in `docs/com/`.
+
 ## Sample-report form (PHP, email code)
 - Clicking any link whose href contains `sample-report/` opens `partials/sample-gate.html` (included on `/database/`), run by `src/js/sample-gate.js`. It asks for name, company, work email and mobile, then emails a 6-digit code.
 - Server side: `public/api/sample-access.php` (copied to `dist/api/`). Needs PHP 8.1+ with the openssl extension. It stores the code in the PHP session (10-minute expiry, 5 tries, 60s between codes, 5 codes per session, 10 per IP per hour), sends mail through `public/api/lib/smtp.php` (a small built-in SMTP client: STARTTLS on 587 or SSL on 465), and on success emails the lead to `sales_to` with Reply-To set to the visitor. Nothing is stored on the server; if the sales email fails, the lead goes to the PHP error log.
@@ -101,4 +107,4 @@ A static marketing site for incoinfo (company reports on registered companies). 
 - `npm run share` builds the site into `docs/` with relative links (via `scripts/make-relative.mjs`), so it works from a sub-path such as `https://<user>.github.io/<repo>/`.
 - Commit `docs/` and push. In the GitHub repo, go to Settings → Pages → Deploy from a branch → `main` / `/docs`.
 - Re-run `npm run share` before each push. `docs/` is a generated copy, so never edit it by hand.
-- The production build for AWS is still `npm run build` → `dist/` (root-relative links, with `VITE_SITE_URL` set to the real domain).
+- Production builds are `npm run build` → `dist/` (incoinfo.in) and `npm run build:com` → `dist-com/` (incoinfo.com), with root-relative links.

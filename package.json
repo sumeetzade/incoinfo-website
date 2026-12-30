@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:com": "vite build --mode com --outDir dist-com --emptyOutDir",
+    "build:all": "npm run build && npm run build:com",
     "preview": "vite preview",
     "shots": "node scripts/shots.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "lint": "oxlint",
-    "share": "vite build --base ./ --outDir docs --emptyOutDir && node scripts/make-relative.mjs docs /incoinfo-website/"
+    "share": "vite build --base ./ --outDir docs --emptyOutDir && node scripts/make-relative.mjs docs /incoinfo-website/ && vite build --mode com --base ./ --outDir docs/com --emptyOutDir && node scripts/make-relative.mjs docs/com"
   },
   "dependencies": {
     "chart.js": "^4.6.1",

@@ -2,7 +2,9 @@
 //   <!-- @include nav -->                 -> contents of partials/nav.html
 //   <!-- @include page-hero title="X" --> -> partial with {{title}} replaced
 //   {{icon:search}} / {{icon:search|w-5 h-5}} -> inline Lucide SVG (no runtime JS)
-//   %PORTAL_URL% / %SITE_URL%             -> values from .env (VITE_PORTAL_URL / VITE_SITE_URL)
+//   %PORTAL_URL% / %SITE_URL%             -> values from .env (VITE_PORTAL_URL / the region's site URL)
+//   %SITE_URL_IN% / %SITE_URL_COM%        -> both domains (for hreflang)
+//   %R{₹5,000|$199}%                      -> first value on incoinfo.in (VITE_REGION=in), second on incoinfo.com
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -46,13 +48,30 @@ function render(html, env, depth = 0) {
   // Every link to the demo portal opens in a new tab
   html = html.replace(/<a\b([^>]*?)href="%PORTAL_URL%([^"]*)"([^>]*)>/g, (m, pre, p, post) =>
     /\btarget=/.test(m) ? m : `<a${pre}href="%PORTAL_URL%${p}" target="_blank" rel="noopener"${post}>`)
-  html = html.replaceAll('%PORTAL_URL%', env.portal).replaceAll('%SITE_URL%', env.site)
+  html = html.replace(/%R\{([^|}]*)\|([^}]*)\}%/g, (_m, inr, usd) => (env.region === 'com' ? usd : inr))
+  html = html
+    .replaceAll('%PORTAL_URL%', env.portal)
+    .replaceAll('%SITE_URL_IN%', env.siteIn)
+    .replaceAll('%SITE_URL_COM%', env.siteCom)
+    .replaceAll('%SITE_URL%', env.site)
   return html
 }
 
 export default function htmlPartials(env) {
+  let outDir = 'dist'
   return {
     name: 'html-partials',
+    configResolved(c) { outDir = c.build.outDir },
+    // sitemap.xml and robots.txt come from public/; point them at this build's domain
+    closeBundle() {
+      for (const f of ['sitemap.xml', 'robots.txt']) {
+        const file = path.resolve(outDir, f)
+        if (!fs.existsSync(file)) continue
+        const src = fs.readFileSync(file, 'utf8')
+        const out = src.replace(/https:\/\/(www\.)?incoinfo\.(com|in)/g, env.site)
+        if (out !== src) fs.writeFileSync(file, out)
+      }
+    },
     transformIndexHtml: { order: 'pre', handler: (html) => render(html, env) },
     handleHotUpdate({ file, server }) {
       if (file.includes(`${path.sep}partials${path.sep}`) || file.includes('/partials/')) {

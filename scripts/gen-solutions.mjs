@@ -196,7 +196,7 @@ for (const s of solutions) write(`solutions/${s.slug}/index.html`, solutionPage(
 write('solutions/index.html', hubPage())
 
 // sitemap + robots (static pages listed here; keep in sync when adding pages)
-const site = (fs.readFileSync('.env', 'utf8').match(/VITE_SITE_URL=(.*)/) || [])[1]?.trim() || 'https://www.incoinfo.com'
+const site = (fs.readFileSync('.env', 'utf8').match(/VITE_SITE_URL_IN=(.*)/) || [])[1]?.trim() || 'https://www.incoinfo.in' // rewritten per domain at build time
 const pages = ['/', '/solutions/', ...solutions.map((s) => `/solutions/${s.slug}/`), '/pricing/', '/faq/', '/database/', '/macro-view/', '/data-standards/', '/company/']
 write('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
