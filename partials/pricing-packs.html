@@ -8,7 +8,7 @@
       <h2 id="packs-title">Pricing</h2>
     </div>
     <!-- Basic plan: bought first; covers listed companies only (no private company unlocks).
-         The four plans below are upgrades. Each price is written as a rupee|dollar pair (.in shows ₹, .com shows $; see scripts/html-partials.js).
+         The five plans below are upgrades. Each price is written as a rupee|dollar pair (.in shows ₹, .com shows $; see scripts/html-partials.js).
          TODO: confirm the billing period.
          "About 5,000" listed companies is approximate on purpose: the count changes. -->
     <article class="pack pack-base" data-reveal>
@@ -29,7 +29,18 @@
       <a class="btn btn-secondary pack-cta" href="/company/#contact">Talk to Sales</a>
     </article>
 
-    <div class="packs packs-4" data-reveal-stagger>
+    <div class="packs packs-5" data-reveal-stagger>
+      <article class="pack" data-pack="starter">
+        <h4>Starter</h4>
+        <p class="pack-for">Single user<br>25 company credits</p>
+        <p class="pack-price"><span class="num">%R{₹13,500|$549}%</span><span class="pack-period">per annum</span></p>
+        <p class="pack-unit num">%R{₹540|$21.96}% per company</p>
+        <a class="btn btn-secondary pack-cta" href="/company/#contact">Talk to Sales</a>
+        <ul class="checklist pack-extras">
+          <li>{{icon:check}}<span>Standard compilation<sup class="pack-mark">*</sup></span></li>
+        </ul>
+      </article>
+
       <article class="pack" data-pack="professional">
         <h4>Professional</h4>
         <p class="pack-for">Single user<br>100 company credits</p>
