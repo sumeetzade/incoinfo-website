@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.incoinfo.com/sitemap.xml
+Sitemap: https://www.incoinfo.in/sitemap.xml

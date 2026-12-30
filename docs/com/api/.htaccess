@@ -1,0 +1,8 @@
+# Block direct access to the config and helper files (Apache).
+<FilesMatch "^(config|config\.sample)\.php$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^lib/ - [F]
+</IfModule>
